@@ -1,0 +1,74 @@
+[
+  {
+    "id": "chatbot-core",
+    "name": "ChatBot Core",
+    "category": "Чат-боты",
+    "version": "1.4.0",
+    "status": "Релиз",
+    "description": "Модульное ядро для создания умных чат-ботов: маршрутизация диалогов, память контекста, интеграция с LLM-провайдерами и плагины. Подходит для Telegram, Discord и веб-виджетов.",
+    "tags": ["Telegram", "Discord", "LLM", "Plugins", "TypeScript"],
+    "download": "https://github.com/your-username/chatbot-core/releases",
+    "github": "https://github.com/your-username/chatbot-core",
+    "instructions": "1. Скачайте последний релиз с GitHub Releases.\n2. Установите зависимости проекта.\n3. Создайте конфигурацию бота и укажите токен мессенджера.\n4. Подключите нужные LLM-провайдеры (ключи храните в переменных окружения, не в коде).\n5. Запустите бота и проверьте ответы в тестовом чате.\n\nПодробности — в README репозитория."
+  },
+  {
+    "id": "dialogflow-lite",
+    "name": "DialogFlow Lite",
+    "category": "Чат-боты",
+    "version": "0.5.0",
+    "status": "В разработке",
+    "description": "Лёгкий конструктор сценариев диалогов без внешних зависимостей. Визуальные узлы, условия, слоты и fallback-обработка. Пока в активной разработке.",
+    "tags": ["Конструктор", "Сценарии", "JSON", "Lightweight"],
+    "download": "https://github.com/your-username/dialogflow-lite/releases",
+    "github": "https://github.com/your-username/dialogflow-lite",
+    "instructions": "Проект в стадии разработки: публичный релиз ещё не выпущен.\nСледите за обновлениями в репозитории или подпишитесь на новости на этом сайте."
+  },
+  {
+    "id": "smartassistant-cli",
+    "name": "SmartAssistant CLI",
+    "category": "Утилиты",
+    "version": "0.9.2",
+    "status": "Бета",
+    "description": "Консольный ассистент для разработчиков: генерация команд, объяснение ошибок, рефакторинг и документация прямо в терминале.",
+    "tags": ["CLI", "Терминал", "AI", "Разработчики"],
+    "download": "https://github.com/your-username/smartassistant-cli/releases",
+    "github": "https://github.com/your-username/smartassistant-cli",
+    "instructions": "1. Скачайте бинарник для вашей ОС из Releases.\n2. Добавьте его в PATH.\n3. Задайте переменную окружения с ключом LLM-провайдера.\n4. Запустите `smartassistant` в любом проекте.\n\nВерсия бета — возможны шероховатости, сообщайте о проблемах в Issues."
+  },
+  {
+    "id": "logcleaner",
+    "name": "LogCleaner",
+    "category": "Утилиты",
+    "version": "1.0.3",
+    "status": "Релиз",
+    "description": "Быстрая утилита для очистки, дедупликации и фильтрации логов. Работает с большими файлами, поддерживает регулярные выражения и структурированный вывод.",
+    "tags": ["Логи", "CLI", "Regex", "Производительность"],
+    "download": "https://github.com/your-username/logcleaner/releases",
+    "github": "https://github.com/your-username/logcleaner",
+    "instructions": "1. Скачайте релиз.\n2. Запустите `logcleaner input.log -o output.log`.\n3. Посмотрите `logcleaner --help` для списка фильтров и флагов.\n\nНе требует установки зависимостей."
+  },
+  {
+    "id": "promptforge",
+    "name": "PromptForge",
+    "category": "AI-инструменты",
+    "version": "2.1.0",
+    "status": "Релиз",
+    "description": "Библиотека и редактор промптов: шаблоны, переменные, версионирование, A/B-тестирование ответов и экспорт в разные форматы.",
+    "tags": ["Промпты", "Шаблоны", "A/B", "LLM"],
+    "download": "https://github.com/your-username/promptforge/releases",
+    "github": "https://github.com/your-username/promptforge",
+    "instructions": "1. Скачайте релиз или подключите пакет как библиотеку.\n2. Создайте шаблон промпта с переменными.\n3. Отрендерите промпт с конкретными значениями.\n4. (Опционально) запустите A/B-сравнение вариантов.\n\nПримеры — в папке `examples/`."
+  },
+  {
+    "id": "ai-summarizer",
+    "name": "AI Summarizer",
+    "category": "AI-инструменты",
+    "version": "0.3.1",
+    "status": "Бета",
+    "description": "Суммаризация длинных текстов, статей и документов. Настраиваемая длина, стиль (кратко / подробно / по пунктам) и язык результата.",
+    "tags": ["NLP", "Суммаризация", "LLM", "Документы"],
+    "download": "https://github.com/your-username/ai-summarizer/releases",
+    "github": "https://github.com/your-username/ai-summarizer",
+    "instructions": "1. Скачайте релиз.\n2. Передайте текст или путь к файлу.\n3. Выберите стиль и максимальную длину.\n\nБета: качество зависит от выбранной модели и настроек."
+  }
+]

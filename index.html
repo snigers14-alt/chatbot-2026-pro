@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ChatBot-2026-pro — разработка умных чат-ботов, утилит и программного обеспечения. Статический каталог программ, подписка на новости, без регистрации.">
+  <meta name="theme-color" content="#0a0e17">
+  <meta name="color-scheme" content="dark">
+  <title>ChatBot-2026-pro — умные чат-боты, утилиты и ПО</title>
+
+  <!-- Инлайновый SVG-фавикон: дополнительных файлов и запросов не требует -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='8' fill='%230a0e17' stroke='%2322d3ee' stroke-width='2'/%3E%3Cpath d='M9 11h14M9 16h10M9 21h6' stroke='%2322d3ee' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ссылка для клавиатурной навигации -->
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <!-- ============================== HEADER ============================== -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="ChatBot-2026-pro — наверх страницы">
+        <svg class="logo-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="8" stroke="url(#logo-grad)" stroke-width="2"/>
+          <path d="M9 11h14M9 16h10M9 21h6" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="24.5" cy="21" r="2.2" fill="url(#logo-grad)"/>
+          <defs>
+            <linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32">
+              <stop stop-color="#22d3ee"/>
+              <stop offset="1" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="logo-text">ChatBot-<span class="gradient-text">2026-pro</span></span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <a href="#programs">Программы</a>
+        <a href="#about">О разработке</a>
+        <a href="#subscribe">Подписка</a>
+        <a href="#admin-entry">Управление</a>
+      </nav>
+
+      <a class="btn btn-primary nav-cta" href="#subscribe">Подписаться</a>
+
+      <button class="hamburger" id="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ================================ HERO ================================ -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <span class="hero-badge"><span class="dot" aria-hidden="true"></span> Открытая разработка · 100% статика</span>
+        <h1 class="hero-title" id="hero-title">
+          ChatBot-2026-pro<br>
+          <span class="gradient-text">умные чат-боты, утилиты и ПО</span>
+        </h1>
+        <p class="hero-subtitle">
+          Разрабатываем интеллектуальных чат-ботов, полезные утилиты и современные программные продукты.
+          Каталог программ, инструкции и новости — всё в одном статическом сайте. Без регистрации и без серверной части.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#programs">Смотреть программы</a>
+          <a class="btn btn-ghost btn-lg" href="#subscribe">Подписаться на новости</a>
+        </div>
+        <ul class="hero-stats" aria-label="О проекте">
+          <li><strong>Каталог</strong><span>из programs.json</span></li>
+          <li><strong>0 серверов</strong><span>чистая статика</span></li>
+          <li><strong>Без регистрации</strong><span>никаких логинов</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================== PROGRAMS ============================== -->
+    <section class="section" id="programs" aria-labelledby="programs-title">
+      <div class="container">
+        <h2 class="section-title" id="programs-title">Каталог программ</h2>
+        <p class="section-subtitle">
+          Выберите категорию. Карточки загружаются из <code>programs.json</code>; нажмите «Скачать / Подробнее»,
+          чтобы увидеть инструкцию и ссылку на релиз/GitHub.
+        </p>
+
+        <div class="filters" id="filters" role="group" aria-label="Фильтр по категориям"></div>
+
+        <p class="result-line muted" id="result-count" aria-live="polite"></p>
+
+        <div class="cards-grid" id="cards-grid" aria-live="polite" aria-busy="true"></div>
+
+        <p class="empty-state hidden" id="empty-state">В этой категории пока нет программ. Попробуйте другой фильтр или добавьте программу через панель управления.</p>
+        <p class="load-error hidden" id="load-error" role="alert"></p>
+
+        <noscript><p class="load-error">Для работы каталога требуется JavaScript.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ================================ ABOUT =============================== -->
+    <section class="section section-alt" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div>
+          <h2 class="section-title" id="about-title">О разработке</h2>
+          <p>
+            <strong>ChatBot-2026-pro</strong> — проект разработки программного обеспечения: умных чат-ботов
+            (Telegram, Discord, веб-виджеты, ассистенты на базе LLM), утилит автоматизации и AI-инструментов
+            для разработчиков и бизнеса. Мы делаем продукты, которые просто поставить, легко поддерживать
+            и безопасно использовать.
+          </p>
+          <p class="muted">
+            Этот сайт — чистая статика: HTML5 + CSS3 + ванильный JavaScript (ES6+). Каталог программ хранится
+            в <code>programs.json</code> прямо в репозитории, никакого бэкенда, базы данных и трекинга.
+          </p>
+        </div>
+        <div class="feature-list" aria-label="Принципы проекта">
+          <div class="feature-item"><span class="feature-icon" aria-hidden="true">🔒</span><div><strong>Без регистрации</strong><p class="muted">Никаких форм входа, логинов и личных кабинетов.</p></div></div>
+          <div class="feature-item"><span class="feature-icon" aria-hidden="true">🧩</span><div><strong>Модульность</strong><p class="muted">Каждая программа — отдельный продукт со своей версией и статусом.</p></div></div>
+          <div class="feature-item"><span class="feature-icon" aria-hidden="true">🚀</span><div><strong>Простой деплой</strong><p class="muted">GitHub Pages: загрузил 4 файла — сайт работает.</p></div></div>
+          <div class="feature-item"><span class="feature-icon" aria-hidden="true">📦</span><div><strong>Открытые релизы</strong><p class="muted">Скачивание через GitHub Releases или прямые ссылки.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== SUBSCRIBE ============================= -->
+    <section class="section" id="subscribe" aria-labelledby="subscribe-title">
+      <div class="container subscribe-card">
+        <h2 class="section-title" id="subscribe-title">Подписка на новости</h2>
+        <p class="section-subtitle">
+          Новые программы, релизы и обновления. Без спама и без своего бэкенда — отправка через
+          бесплатный сервис <a href="https://formspree.io" target="_blank" rel="noopener">Formspree</a>.
+        </p>
+
+        <!-- ============================ FORMSPREE ============================
+             Подписка работает без своего сервера через бесплатный Formspree.
+
+             КУДА ВСТАВИТЬ СВОЙ FORMSPREE ID:
+             1. Зарегистрируйтесь на https://formspree.io (бесплатный план).
+             2. Создайте новую форму (New Form) и скопируйте её ID —
+                часть URL вида https://formspree.io/f/XXXXXXXX (после /f/).
+             3. Замените YOUR_FORMSPREE_ID в атрибуте action ниже на свой ID.
+                Итоговый вид: action="https://formspree.io/f/XXXXXXXX"
+
+             Отправка выполняется через fetch() в app.js БЕЗ перезагрузки страницы,
+             с красивым уведомлением об успехе. Пока ID не заменён, форма
+             покажет понятное сообщение об ошибке настройки.
+        ===================================================================== -->
+        <form
+          class="subscribe-form"
+          id="subscribe-form"
+          action="https://formspree.io/f/YOUR_FORMSPREE_ID"
+          method="POST"
+          novalidate
+        >
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="sub-name">Имя <span class="muted">(по желанию)</span></label>
+              <input type="text" id="sub-name" name="name" autocomplete="name" maxlength="100" placeholder="Как к вам обращаться?">
+              <p class="field-error" id="sub-name-error" role="alert"></p>
+            </div>
+            <div class="form-field">
+              <label for="sub-email">Email <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="sub-email" name="email" autocomplete="email" maxlength="200" placeholder="you@example.com" required aria-required="true" aria-describedby="sub-email-error">
+              <p class="field-error" id="sub-email-error" role="alert"></p>
+            </div>
+          </div>
+
+          <!-- Скрытое поле-приманка против спам-ботов (Formspree также поддерживает _gotcha) -->
+          <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="_subject" value="Новая подписка — ChatBot-2026-pro">
+
+          <button class="btn btn-primary btn-lg" id="submit-btn" type="submit">Подписаться</button>
+          <p class="form-status muted" id="form-status" role="status" aria-live="polite"></p>
+          <p class="form-note muted">Нажимая «Подписаться», вы соглашаетесь получать письма о проекте. Отписаться можно в любой момент.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============================ ADMIN ENTRY ============================= -->
+    <section class="section section-alt admin-entry" id="admin-entry" aria-labelledby="admin-entry-title">
+      <div class="container admin-entry-inner">
+        <div>
+          <h2 class="section-title" id="admin-entry-title">Управление</h2>
+          <p class="muted">
+            Панель управления для владельца сайта: добавление, редактирование и удаление программ,
+            экспорт обновлённого <code>programs.json</code>. Доступ по локальному PIN-коду
+            (защита от случайного нажатия, не настоящая безопасность).
+          </p>
+        </div>
+        <button class="btn btn-primary btn-lg" id="open-admin-btn" type="button">Панель управления</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================================ FOOTER =============================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>ChatBot-2026-pro</strong>
+        <p class="muted">Умные чат-боты, утилиты и программное обеспечение.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Нижняя навигация">
+        <a href="#programs">Программы</a>
+        <a href="#about">О разработке</a>
+        <a href="#subscribe">Подписка</a>
+        <a href="#admin-entry">Панель управления</a>
+      </nav>
+      <p class="footer-note muted">
+        Статический сайт · GitHub Pages · без регистрации · без серверного кода ·
+        © <span id="year"></span> ChatBot-2026-pro
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================== PROGRAM MODAL ============================ -->
+  <div class="modal hidden" id="program-modal" role="dialog" aria-modal="true" aria-labelledby="program-modal-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog">
+      <button class="modal-close" type="button" data-close-modal aria-label="Закрыть окно">×</button>
+      <div id="program-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ============================ ADMIN MODAL ============================= -->
+  <div class="modal hidden" id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog admin-dialog">
+      <button class="modal-close" type="button" data-close-modal aria-label="Закрыть панель управления">×</button>
+      <h3 class="modal-title" id="admin-title">Панель управления</h3>
+
+      <!-- Экран блокировки по PIN -->
+      <div id="admin-lock">
+        <p class="muted">
+          Введите PIN-код, чтобы открыть панель управления.
+        </p>
+        <form class="lock-form" id="admin-lock-form" novalidate>
+          <label class="sr-only" for="admin-pin">PIN-код</label>
+          <input type="password" id="admin-pin" inputmode="numeric" autocomplete="off" placeholder="PIN-код" maxlength="32" aria-describedby="admin-lock-error" data-autofocus>
+          <button class="btn btn-primary" type="submit">Открыть</button>
+        </form>
+        <p class="field-error" id="admin-lock-error" role="alert"></p>
+        <p class="admin-hint muted">
+          🔒 Защита по локальному PIN сделана только от случайного нажатия. PIN хранится
+          в открытом виде в <code>app.js</code> и виден любому пользователю в исходном коде —
+          это <em>не</em> настоящая система безопасности. Замените <code>ADMIN_PIN</code> в <code>app.js</code>.
+          Не используйте пароли от других сервисов.
+        </p>
+      </div>
+
+      <!-- Содержимое панели -->
+      <div id="admin-panel" class="hidden">
+        <p class="admin-hint muted">
+          Изменения применяются только к текущей странице и <strong>не сохраняются на сервере</strong>.
+          Нажмите «Экспортировать programs.json», замените файл <code>programs.json</code> в репозитории
+          GitHub и закоммитьте изменения.
+        </p>
+
+        <div class="admin-toolbar">
+          <button class="btn btn-primary btn-sm" id="admin-add-toggle" type="button">+ Добавить программу</button>
+          <button class="btn btn-ghost btn-sm" id="admin-export" type="button">⬇ Экспортировать programs.json</button>
+          <button class="btn btn-ghost btn-sm" id="admin-copy" type="button">Копировать JSON</button>
+          <button class="btn btn-ghost btn-sm" id="admin-reload" type="button">↺ Восстановить из programs.json</button>
+        </div>
+
+        <!-- Форма добавления/редактирования -->
+        <form class="admin-form hidden" id="admin-form" novalidate>
+          <h4 id="admin-form-title">Добавить программу</h4>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="admin-name">Название <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="admin-name" name="name" maxlength="120" required>
+            </div>
+            <div class="form-field">
+              <label for="admin-category">Категория <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="admin-category" name="category" maxlength="60" list="category-suggestions" placeholder="Чат-боты / Утилиты / AI-инструменты" required>
+              <datalist id="category-suggestions">
+                <option value="Чат-боты"></option>
+                <option value="Утилиты"></option>
+                <option value="AI-инструменты"></option>
+              </datalist>
+            </div>
+            <div class="form-field">
+              <label for="admin-version">Версия <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="admin-version" name="version" maxlength="40" placeholder="1.0.0" required>
+            </div>
+            <div class="form-field">
+              <label for="admin-status">Статус <span class="req" aria-hidden="true">*</span></label>
+              <select id="admin-status" name="status" required>
+                <option value="Релиз">Релиз</option>
+                <option value="Бета">Бета</option>
+                <option value="В разработке">В разработке</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="admin-download">Ссылка на скачивание / релиз <span class="req" aria-hidden="true">*</span></label>
+            <input type="url" id="admin-download" name="download" maxlength="500" placeholder="https://github.com/user/repo/releases" required>
+          </div>
+
+          <div class="form-field">
+            <label for="admin-github">Ссылка на GitHub-репозиторий <span class="muted">(по желанию)</span></label>
+            <input type="url" id="admin-github" name="github" maxlength="500" placeholder="https://github.com/user/repo">
+          </div>
+
+          <div class="form-field">
+            <label for="admin-description">Краткое описание <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="admin-description" name="description" rows="3" maxlength="600" required></textarea>
+          </div>
+
+          <div class="form-field">
+            <label for="admin-tags">Теги технологий <span class="muted">(через запятую)</span></label>
+            <input type="text" id="admin-tags" name="tags" maxlength="300" placeholder="Telegram, LLM, Docker">
+          </div>
+
+          <div class="form-field">
+            <label for="admin-instructions">Инструкция (для модального окна) <span class="muted">(по желанию)</span></label>
+            <textarea id="admin-instructions" name="instructions" rows="4" maxlength="2000" placeholder="1. Скачайте релиз… 2. Запустите…"></textarea>
+          </div>
+
+          <p class="field-error" id="admin-form-error" role="alert"></p>
+          <div class="admin-form-actions">
+            <button class="btn btn-primary btn-sm" type="submit">Сохранить</button>
+            <button class="btn btn-ghost btn-sm" id="admin-form-cancel" type="button">Отмена</button>
+          </div>
+        </form>
+
+        <!-- Список программ -->
+        <ul class="admin-list" id="admin-list"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- =============================== TOASTS =============================== -->
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
