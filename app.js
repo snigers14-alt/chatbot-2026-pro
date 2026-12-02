@@ -36,6 +36,32 @@ const PROGRAMS_URL = 'programs.json';
  * -------------------------------------------------------------------------- */
 const ADMIN_PIN = '1234';
 
+/**
+ * Секретный маршрут панели управления — unlisted-ссылка «только для вас».
+ * --------------------------------------------------------------------------
+ * Публичные входы (пункт навигации, кнопка на странице, ссылка в подвале)
+ * УБРАНЫ. Панель открывается ТОЛЬКО по секретному хешу в URL:
+ *
+ *     <адрес-сайта>#admin-<ADMIN_ACCESS_TOKEN>
+ *
+ * Ваша личная ссылка:
+ *     https://snigers14-alt.github.io/chatbot-2026-pro/#admin-14af514a9ffa9d53de44fc7c
+ *
+ * ЗАМЕНИТЕ значение ADMIN_ACCESS_TOKEN на свой случайный токен — тогда старая
+ * ссылка перестанет работать. Для входа всё равно требуется ADMIN_PIN выше.
+ *
+ * ЧЕСТНОЕ ОГРАНИЧЕНИЕ СТАТИКИ: сайт на GitHub Pages — весь код (включая этот
+ * токен и PIN) виден в исходниках в браузере, а панель работает только локально
+ * и ничего не пишет на сервер. Это «скрытая ссылка + PIN от случайного нажатия»,
+ * НЕ настоящий контроль доступа. Реальная защита ваших данных — то, что
+ * изменить репозиторий можете только вы (доступ к GitHub), а сохранить правки
+ * можно лишь вручную: экспорт programs.json + ваш коммит. Не используйте
+ * здесь пароли/секреты от других сервисов и не полагайтесь на эту панель как
+ * на защиту чего-либо конфиденциального.
+ * -------------------------------------------------------------------------- */
+const ADMIN_ACCESS_TOKEN = '14af514a9ffa9d53de44fc7c';
+const ADMIN_LINK_HASH = `#admin-${ADMIN_ACCESS_TOKEN}`;
+
 /* Formspree: URL и «куда вставить ID» описаны в комментарии в index.html
    (атрибут action формы #subscribe-form). Плейсхолдер, который нужно заменить: */
 const FORMSPREE_PLACEHOLDER = 'YOUR_FORMSPREE_ID';
@@ -472,7 +498,8 @@ function clearFormStatus(el) { if (el) { el.textContent = ''; el.classList.remov
 /* ------------------------- Панель управления ------------------------------ */
 
 function bindAdmin() {
-  $('#open-admin-btn')?.addEventListener('click', openAdminModal);
+  // единственный вход в панель — секретный хеш-маршрут (см. ADMIN_LINK_HASH)
+  window.addEventListener('hashchange', checkAdminRoute);
 
   // экран блокировки по PIN
   $('#admin-lock-form')?.addEventListener('submit', (e) => {
@@ -510,6 +537,11 @@ function bindAdmin() {
     if (editBtn) openAdminForm(editBtn.dataset.id);
     if (deleteBtn) deleteProgram(deleteBtn.dataset.id);
   });
+}
+
+/** Открывает панель управления, только если URL содержит секретный хеш. */
+function checkAdminRoute() {
+  if (window.location.hash === ADMIN_LINK_HASH) openAdminModal();
 }
 
 function openAdminModal() {
@@ -742,6 +774,9 @@ async function init() {
   if (year) year.textContent = String(new Date().getFullYear());
 
   await loadPrograms();
+
+  // секретный вход в панель по ссылке (например ...#admin-<токен>)
+  checkAdminRoute();
 }
 
 document.addEventListener('DOMContentLoaded', init);
