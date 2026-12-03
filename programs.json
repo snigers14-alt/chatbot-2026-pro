@@ -72,9 +72,21 @@
     "instructions": "1. Скачайте релиз.\n2. Передайте текст или путь к файлу.\n3. Выберите стиль и максимальную длину.\n\nБета: качество зависит от выбранной модели и настроек."
   },
   {
-    "id": "chatbot-mux",
-    "name": "ChatBot Mux",
+    "id": "chatbot",
+    "name": "ChatBot",
     "category": "Чат-боты",
+    "version": "0.0.0",
+    "status": "В разработке",
+    "description": "В разработке.",
+    "tags": [],
+    "download": "",
+    "github": "",
+    "instructions": ""
+  },
+  {
+    "id": "mux",
+    "name": "Mux",
+    "category": "Утилиты",
     "version": "0.0.0",
     "status": "В разработке",
     "description": "В разработке.",
