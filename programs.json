@@ -5,11 +5,11 @@
     "category": "Чат-боты",
     "version": "1.4.0",
     "status": "В разработке",
-    "description": "Модульное ядро для создания умных чат-ботов: маршрутизация диалогов, память контекста, интеграция с LLM-провайдерами и плагины. Подходит для Telegram, Discord и веб-виджетов.",
-    "tags": ["Telegram", "Discord", "LLM", "Plugins", "TypeScript"],
-    "download": "https://github.com/your-username/chatbot-core/releases",
-    "github": "https://github.com/your-username/chatbot-core",
-    "instructions": "1. Скачайте последний релиз с GitHub Releases.\n2. Установите зависимости проекта.\n3. Создайте конфигурацию бота и укажите токен мессенджера.\n4. Подключите нужные LLM-провайдеры (ключи храните в переменных окружения, не в коде).\n5. Запустите бота и проверьте ответы в тестовом чате.\n\nПодробности — в README репозитория."
+    "description": "Модульное ядро для создания умных чат-ботов: маршрутизация диалогов, память контекста, интеграция с LLM-провайдерами и плагины. Несколько адаптеров одновременно: Telegram, Discord, MAX (dev.max.ru), WhatsApp (структура готова), FastAPI веб-хостинг.",
+    "tags": ["Telegram", "Discord", "MAX", "WhatsApp", "LLM", "Plugins", "Python", "FastAPI"],
+    "download": "https://github.com/snigers14-alt/chatbot-core/releases",
+    "github": "https://github.com/snigers14-alt/chatbot-core",
+    "instructions": "1. Клонируйте репозиторий и установите зависимости (uv).\n2. Создайте конфигурацию: config.toml + переменные окружения (Pydantic, префикс CHATBOT_).\n3. Укажите токен(ы) мессенджеров: CHATBOT_TELEGRAM__TOKEN / CHATBOT_DISCORD__TOKEN / CHATBOT_MAX__TOKEN (в переменных окружения, не в коде). Адаптер без токена пропускается с предупреждением.\n4. Подключите LLM-провайдеры (ключи в переменных окружения; self-test Ollama: uv run python -m src.main --test).\n5. Запустите: uv run python -m src.main (все включённые адаптеры). Для MAX проверьте токен и polling: uv run python -m src.main --max-test.\n\nПодробности — в README репозитория."
   },
   {
     "id": "dialogflow-lite",
