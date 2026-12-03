@@ -3,7 +3,7 @@
     "id": "chatbot-core",
     "name": "ChatBot Core",
     "category": "Чат-боты",
-    "version": "1.4.0",
+    "version": "0.0.1",
     "status": "В разработке",
     "description": "Модульное ядро для создания умных чат-ботов: маршрутизация диалогов, память контекста, интеграция с LLM-провайдерами и плагины. Несколько адаптеров одновременно: Telegram, Discord, MAX (dev.max.ru), WhatsApp (структура готова), FastAPI веб-хостинг.",
     "tags": ["Telegram", "Discord", "MAX", "WhatsApp", "LLM", "Plugins", "Python", "FastAPI"],
